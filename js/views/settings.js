@@ -148,7 +148,7 @@ export class Settings {
       </div>
       <div class="group">
         <h3>About</h3>
-        <p>DeckOS v${VERSION} · free and open source (MIT). <a href="https://github.com/Aiman2404/steam-ipad/blob/main/CHANGELOG.md" target="_blank" rel="noopener">What's new</a> · <a href="https://github.com/Aiman2404/steam-ipad" target="_blank" rel="noopener">GitHub</a></p>
+        <p>DeckOS v${VERSION} · free and open source (MIT). <a href="https://github.com/Aiman2404/stream-ipad/blob/main/CHANGELOG.md" target="_blank" rel="noopener">What's new</a> · <a href="https://github.com/Aiman2404/stream-ipad" target="_blank" rel="noopener">GitHub</a></p>
       </div>`;
 
     $$('#settingsBody [data-pref]').forEach((sw) =>
