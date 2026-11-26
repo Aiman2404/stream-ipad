@@ -17,6 +17,7 @@ import { Ambient } from './views/ambient.js';
 import { startFitting } from './fit.js';
 import { detectLink, linkLogin, linkUser, inLink } from './link.js';
 import { LaptopView } from './views/laptop-view.js';
+import { AgentsView } from './views/agents-view.js';
 
 const player = new Player();
 const nowPlaying = new NowPlaying(player);
@@ -25,6 +26,7 @@ const queue = new QueueView(player);
 const sliders = new Sliders(player);
 const ambient = new Ambient(player);
 const laptop = new LaptopView();
+const agents = new AgentsView({ onOpen: () => showTab('agents') });
 let settings;
 const library = new LibraryView(player, { openSettings: (focus) => settings.open(focus) });
 const dock = new Dock({ onDeckView: (tab) => showTab(tab) });
@@ -53,7 +55,7 @@ function moveInk() {
 
 function showTab(tab) {
   const allowed = ['lyrics', 'library', 'queue'];
-  if (linkUser()) allowed.push('laptop');
+  if (linkUser()) allowed.push('laptop', 'agents');
   if (!allowed.includes(tab)) return;
   currentTab = tab;
   store.set('deckos.tab', tab);
@@ -63,6 +65,7 @@ function showTab(tab) {
   if (tab === 'library') library.refresh();
   queue.setVisible(tab === 'queue');
   laptop.setVisible(tab === 'laptop');
+  agents.setVisible(tab === 'agents');
 }
 
 $$('.tab').forEach((t) => t.addEventListener('click', () => showTab(t.dataset.tab)));
@@ -176,6 +179,8 @@ window.addEventListener('keydown', (e) => {
   else if (key === '1') showTab('lyrics');
   else if (key === '2') showTab('library');
   else if (key === '3') showTab('queue');
+  else if (key === '4') showTab('laptop');
+  else if (key === '5') showTab('agents');
   else if (key === 's') player.toggleShuffle();
   else if (key === 'r') player.cycleRepeat();
   else if (key === 'Escape') document.querySelectorAll('.sheet-backdrop:not([data-locked])').forEach((b) => (b.hidden = true));
@@ -254,8 +259,11 @@ async function boot() {
     dock.useLink();
     sliders.useLaptop();
     $('.tab[data-tab="laptop"]').hidden = false;
+    $('.tab[data-tab="agents"]').hidden = false;
+    agents.start();
     moveInk();
-    if (store.get('deckos.tab', 'lyrics') === 'laptop') showTab('laptop');
+    const saved = store.get('deckos.tab', 'lyrics');
+    if (saved === 'laptop' || saved === 'agents') showTab(saved);
   }
 
   const redirect = await handleRedirect();
