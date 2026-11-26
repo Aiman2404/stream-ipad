@@ -41,6 +41,12 @@
     <span class="toast-dot"></span><span id="toastText"></span>
   </div>
 
+  <!-- Agent alerts (DeckOS Link): an agent finished or needs permission -->
+  <button id="agentAlert" class="agent-alert" type="button" hidden>
+    <span class="agent-alert-dot"></span>
+    <span class="agent-alert-text"><b id="agentAlertHead"></b><span id="agentAlertBody"></span></span>
+  </button>
+
   <main id="deck" class="deck">
     <div class="deck-top">
       <!-- ZONE 1: media deck -->
@@ -59,6 +65,7 @@
             <button class="tab" data-tab="library" role="tab">Library</button>
             <button class="tab" data-tab="queue" role="tab">Up next</button>
             <button class="tab" data-tab="laptop" role="tab" hidden>Laptop</button>
+            <button class="tab" data-tab="agents" role="tab" hidden>Agents</button>
             <span class="tab-ink" aria-hidden="true"></span>
           </nav>
           <div class="bar-right">
@@ -164,6 +171,10 @@
 
             <section class="pane" data-pane="laptop">
               <div class="laptop" id="laptop"></div>
+            </section>
+
+            <section class="pane" data-pane="agents">
+              <div class="agents" id="agents"></div>
             </section>
           </div>
         </div>

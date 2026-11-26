@@ -18,6 +18,7 @@ import { SpotifyLink } from './lib/spotify.js';
 import { seedApps, sanitizeApps, launch, sanitizeDock, resolveDock, DECK_VIEWS } from './lib/apps.js';
 import { Router, HttpError, parseCookies, readJson, send, redirect, serveStatic } from './lib/http.js';
 import { isLoopbackAddress, isPrivateAddress, isAllowedHost } from './lib/net.js';
+import { Agents } from './lib/agents.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = join(HERE, '..');
@@ -42,6 +43,8 @@ const store = new Store(process.env.DECKOS_DATA || join(HERE, 'data', 'link.json
 const auth = new Auth(store);
 const helper = new Helper();
 const spotifyLink = new SpotifyLink(store);
+// DECKOS_AGENTS_HOME points tests at a fake ~/.claude.
+const agents = new Agents(process.env.DECKOS_AGENTS_HOME ? { home: process.env.DECKOS_AGENTS_HOME } : {});
 seedApps(store);
 // Tests boot the server without the Windows screen helper.
 if (process.env.DECKOS_NO_HELPER !== '1') helper.start();
@@ -381,6 +384,30 @@ router.add('POST', '/api/laptop/brightness', async (ctx) => {
   const body = await readJson(ctx.req);
   if (!helper.setBrightness(body.level)) throw new HttpError(400, 'Brightness must be a number from 0 to 100.');
   return { ok: true };
+});
+
+// --------------------------------------------------------------- agents
+
+// Coding-agent sessions on this laptop: status, alerts and token usage.
+// Metadata only (see lib/agents.js); any signed-in member can see it.
+router.add('GET', '/api/agents', (ctx) => {
+  requireUser(ctx);
+  agents.scan();
+  const after = Number(new URL(ctx.req.url, 'http://x').searchParams.get('after')) || 0;
+  return agents.snapshot({ after });
+});
+
+// The optional Claude Code hook posts here. It runs on this laptop, so only
+// loopback is accepted, and it answers with an empty body because Claude Code
+// reads a hook's output.
+router.add('POST', '/api/agents/hook', async (ctx) => {
+  if (!isLoopback(ctx.req)) throw new HttpError(403, 'Agent hooks are only accepted from this laptop.');
+  const body = await readJson(ctx.req);
+  agents.scan({ force: true });
+  agents.hook(body);
+  ctx.res.writeHead(204);
+  ctx.res.end();
+  ctx.handled = true;
 });
 
 // -------------------------------------------------------------- spotify

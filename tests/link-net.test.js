@@ -46,7 +46,7 @@ test('the server boots and refuses rebinding hosts', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'deckos-'));
   const port = 20000 + Math.floor(Math.random() * 20000);
   const proc = spawn(process.execPath, [SERVER], {
-    env: { ...process.env, PORT: String(port), DECKOS_DATA: join(dir, 'link.json'), DECKOS_NO_HELPER: '1' },
+    env: { ...process.env, PORT: String(port), DECKOS_DATA: join(dir, 'link.json'), DECKOS_NO_HELPER: '1', DECKOS_AGENTS_HOME: join(dir, 'claude') },
     stdio: ['ignore', 'pipe', 'pipe']
   });
   try {
@@ -57,6 +57,17 @@ test('the server boots and refuses rebinding hosts', async () => {
     assert.equal(await get(port, '/api/link/info', `127.0.0.1:${port}`), 200);
     assert.equal(await get(port, '/', `localhost:${port}`), 200);
     assert.equal(await get(port, '/api/link/info', `evil.example.com:${port}`), 403);
+
+    // Agents: sign-in needed to read; the laptop's own hook may post without one.
+    const base = `http://127.0.0.1:${port}`;
+    assert.equal((await fetch(`${base}/api/agents`)).status, 401);
+    const hook = { hook_event_name: 'Notification', session_id: 'x', message: 'Claude needs your permission to use Bash' };
+    const post = (headers) => fetch(`${base}/api/agents/hook`, { method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(hook) });
+    assert.equal((await post({})).status, 403);
+    const ok = await post({ 'X-DeckOS': '1' });
+    assert.equal(ok.status, 204);
+    // Claude Code reads a hook's output, so the answer must be empty.
+    assert.equal(await ok.text(), '');
   } finally {
     proc.kill();
     rmSync(dir, { recursive: true, force: true });

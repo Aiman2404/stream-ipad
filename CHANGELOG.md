@@ -2,6 +2,18 @@
 
 All notable changes to DeckOS. Versions follow [semantic versioning](https://semver.org).
 
+## v1.2.0 (2026-11-27)
+
+The project is now **stream-ipad**, and the deck can watch your coding agents.
+
+### New
+- **Agents tab** (DeckOS Link). Claude Code sessions on the laptop with their status (working, done, needs you, closed), replies and tokens used today, and a 7-day chart. Only metadata is shown, never prompts, code or commands.
+- **Done and "needs you" alerts.** A chime and a big banner on any tab when a task that took 20 seconds or more finishes, or (with the optional hook in the README) when an agent waits for permission. Tap the banner to open the Agents tab. Turn the sound off in the tab.
+- Keys **4** and **5** open the Laptop and Agents tabs.
+
+### Changed
+- The repo moved to `Aiman2404/stream-ipad` and the live deck to `https://aiman2404.github.io/stream-ipad/`. Add the deck to your home screen again from the new address.
+
 ## v1.1.0 (2026-10-28)
 
 A fresh look, plus fixes.

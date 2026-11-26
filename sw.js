@@ -2,7 +2,7 @@
 // Network-first for the app shell so a new deploy shows up on the next launch;
 // the cache is only a fallback for when the iPad is offline.
 // Bump on every release so iPads drop the old shell (new icons, new colours).
-const CACHE_NAME = 'deckos-shell-v8';
+const CACHE_NAME = 'deckos-shell-v9';
 const SHELL = [
   './',
   './index.html',
@@ -33,6 +33,7 @@ const SHELL = [
   './js/views/sheet.js',
   './js/views/ambient.js',
   './js/views/laptop-view.js',
+  './js/views/agents-view.js',
   './js/link.js'
 ];
 
