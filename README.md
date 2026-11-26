@@ -102,6 +102,7 @@ DeckOS Link is a small server you run on your laptop. Nothing to install except 
 - **The laptop screen on the deck** (Laptop tab). Admins can turn on **Control**: tap to click, hold to right-click, drag, two fingers to scroll, plus a keyboard, shortcut keys and copy/paste.
 - **Laptop apps on the deck:** one-tap GitHub, VS Code, Steam, Discord, Spotify, Files, or anything an admin adds.
 - **One shared Spotify link.** Link your Premium account once on the laptop and everyone signed in can use it.
+- **Coding agents on the deck** (Agents tab). See every Claude Code session running on the laptop (working, done or waiting for you), how many replies and tokens it used today, and a 7-day chart. The deck chimes and shows a banner when a task that took 20 seconds or more finishes, so you can walk away while it works.
 
 ### Start it
 
@@ -112,6 +113,31 @@ DeckOS Link is a small server you run on your laptop. Nothing to install except 
 5. **Overview** shows the deck address (like `http://192.168.1.25:7777/`) with a QR code. Open it on the iPad (same Wi-Fi), sign in, and **Add to Home Screen**.
 
 The iPad and laptop must be on the same Wi-Fi, and Link must be running for the Laptop tab. Prefer a terminal? `link\start.cmd` or `node link/server.js` still work, and the tray app happily uses a server that's already running. Screen sharing and remote control need Windows; accounts, apps and Spotify also work on macOS/Linux. Accounts and tokens are stored in `link/data/` on the laptop (never committed).
+
+### Agent alerts
+
+The Agents tab works by itself: it reads the session logs in `~/.claude` on the laptop. It only shows project names, short session titles, status, tool names and token counts, never your prompts, code or commands.
+
+To also get a **"needs you"** alert when an agent stops to ask permission, add this hook to `~/.claude/settings.json` on the laptop:
+
+```json
+{
+  "hooks": {
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "curl -s -m 2 -X POST -H \"X-DeckOS: 1\" -H \"Content-Type: application/json\" --data-binary @- http://127.0.0.1:7777/api/agents/hook || exit 0"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+Link only accepts that hook from the laptop itself. If Link isn't running, the hook does nothing.
 
 > The GitHub Pages deck still works on its own with no laptop and no login. The Link deck is a second home-screen app that adds accounts and the laptop.
 
@@ -157,12 +183,12 @@ js/tags.js                   ID3 / MP4 tag + cover art reader
 js/palette.js                album-cover colour extraction
 js/fit.js                    fits the deck to any screen (safe areas, portrait, phones)
 js/link.js                   talks to DeckOS Link when served by the laptop
-js/views/*                   now playing, lyrics, library, queue, laptop, sliders, dock, settings
+js/views/*                   now playing, lyrics, library, queue, laptop, agents, sliders, dock, settings
 sw.js                        network-first service worker (offline shell)
 Start DeckOS Link.cmd        one-click start for Windows (tray app)
 link/app/                    the tray app (PowerShell) and its icon
 link/server.js               DeckOS Link server (zero dependencies)
-link/lib/                    accounts, store, network rules, Spotify link, app launcher, Windows helper
+link/lib/                    accounts, store, network rules, Spotify link, app launcher, agent sessions, Windows helper
 link/dashboard/              the Link dashboard
 tests/                       node --test suites (npm test)
 ```
