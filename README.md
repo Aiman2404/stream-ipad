@@ -10,8 +10,8 @@
 </p>
 
 <p align="center">
-  <a href="https://aiman2404.github.io/steam-ipad/"><img src="https://img.shields.io/badge/Try%20it-live%20demo-ef8b7d?style=for-the-badge" alt="Live demo" /></a>
-  <a href="https://github.com/Aiman2404/steam-ipad/releases/latest"><img src="https://img.shields.io/github/v/release/Aiman2404/steam-ipad?style=for-the-badge&color=8b95dc" alt="Latest release" /></a>
+  <a href="https://aiman2404.github.io/stream-ipad/"><img src="https://img.shields.io/badge/Try%20it-live%20demo-ef8b7d?style=for-the-badge" alt="Live demo" /></a>
+  <a href="https://github.com/Aiman2404/stream-ipad/releases/latest"><img src="https://img.shields.io/github/v/release/Aiman2404/stream-ipad?style=for-the-badge&color=8b95dc" alt="Latest release" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-bc8db0?style=for-the-badge" alt="MIT license" /></a>
 </p>
 
@@ -35,7 +35,7 @@ It's free. Nothing to buy, no sign-up, and you don't need to be technical to set
 
 ### 1. The deck on your iPad (2 minutes)
 
-1. On the iPad, open **https://aiman2404.github.io/steam-ipad/** in **Safari**.
+1. On the iPad, open **https://aiman2404.github.io/stream-ipad/** in **Safari**.
 2. Tap **Share → Add to Home Screen**. DeckOS is now an app on your iPad.
 3. Want Spotify? Follow [Spotify setup](#spotify-setup-one-time-2-minutes) below. Songs saved on the iPad and lyrics work without it.
 
@@ -45,7 +45,7 @@ That's all you need for the music deck. Everything stays on your iPad: no accoun
 
 This adds the laptop screen, laptop apps and family accounts to the deck.
 
-1. **[Download DeckOS](https://github.com/Aiman2404/steam-ipad/archive/refs/heads/main.zip)** and unzip it (right-click → *Extract All*). Put the folder somewhere it can stay, like *Documents*.
+1. **[Download DeckOS](https://github.com/Aiman2404/stream-ipad/archive/refs/heads/main.zip)** and unzip it (right-click → *Extract All*). Put the folder somewhere it can stay, like *Documents*.
 2. Open the folder and double-click **`Start DeckOS Link`**.
    - If Windows says *"Windows protected your PC"*, click **More info → Run anyway**. (It says this about any app that isn't from a big company.)
    - If Node.js isn't installed, DeckOS offers to install it. Click **Yes**.
@@ -84,7 +84,7 @@ Spotify doesn't let websites stream full songs on iPad. DeckOS controls the offi
 
 1. Go to **https://developer.spotify.com/dashboard** and log in. The account must have **Premium**: Spotify requires it for apps in Development Mode and for playback control.
 2. **Create app.** Use any name and description. Set the **Redirect URI** to exactly
-   `https://aiman2404.github.io/steam-ipad/`
+   `https://aiman2404.github.io/stream-ipad/`
    (DeckOS → Settings shows the exact value for wherever you host it), tick **Web API**, and Save.
 3. Copy the **Client ID** from the app's settings.
 4. On the iPad, open DeckOS → ⚙️ **Settings**, paste the Client ID, then tap **Connect** and log in.

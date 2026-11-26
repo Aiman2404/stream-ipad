@@ -1,4 +1,4 @@
-name: Deploy SteamOS Cyber-Deck to GitHub Pages
+name: Deploy DeckOS to GitHub Pages
 
 on:
   push:

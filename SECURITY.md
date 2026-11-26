@@ -3,7 +3,7 @@
 ## Reporting a problem
 
 Please **don't open a public issue** for security problems. Use
-[**Report a vulnerability**](https://github.com/Aiman2404/steam-ipad/security/advisories/new)
+[**Report a vulnerability**](https://github.com/Aiman2404/stream-ipad/security/advisories/new)
 (GitHub's private reporting) instead. You'll get a reply as soon as possible,
 and the fix will credit you unless you'd rather stay anonymous.
 
